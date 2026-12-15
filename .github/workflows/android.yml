@@ -7,6 +7,7 @@ on:
       - 'style.css'
       - 'main.js'
       - 'i18n.js'
+      - 'lang/**'
       - 'ads.js'
       - 'lib/**'
       - 'data/**'

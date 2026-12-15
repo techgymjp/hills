@@ -1,6 +1,6 @@
 // 六本木ヒルズを引っこ抜け — 港区 筍狩り
 import * as THREE from './lib/three.module.min.js';
-import { t, lang, setLang, applyI18n, onLangChange, landmarkName } from './i18n.js';
+import { t, lang, setLang, applyI18n, onLangChange, landmarkName, LANGS } from './i18n.js';
 
 // Android / iOS アプリ（Capacitor）で動いているか。Web 版では Capacitor がないので何もしない
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -2127,8 +2127,12 @@ window.__hills = { popup, grade, spawnWithTrain: line => { const sp = SPOTS.find
 // web-only:end
 
 // 言語の切り替え（タイトル画面のボタン）
-document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ja' ? 'en' : 'ja'));
+const langSelect = document.getElementById('lang-select');
+LANGS.forEach(([code, name]) => { const o = document.createElement('option'); o.value = code; o.textContent = name; langSelect.appendChild(o); });
+langSelect.value = lang;
+langSelect.addEventListener('change', () => setLang(langSelect.value));
 onLangChange(() => {
+  langSelect.value = lang;
   showStart();
   showBest();
   labelEls.forEach((e, i) => { e.textContent = landmarkName(LANDMARKS[i].name); });

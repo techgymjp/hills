@@ -1,13 +1,13 @@
-// 日本語・英語の文言
+// 文言（日本語・英語はこのファイル、ほかの 13 言語は lang/<言語>.js）
 //   index.html の data-i18n="キー" の要素は innerHTML を差し替える
 //   data-i18n-aria="キー" は aria-label を差し替える
+// export を付けない（ほかの言語を後から足す）
 const DICT = {
   ja: {
     pageTitle: '六本木ヒルズを引っこ抜け',
     // web-only:start
     storeLink: '▶ Android アプリ版（Google Play）',
     // web-only:end
-    langButton: 'English',
     hudScore: 'スコア', hudTime: 'のこり', hudRooted: '定着',
     muteLabel: '音のオン・オフ',
     pullHint: '<b>↑</b>上にスワイプ',
@@ -73,7 +73,6 @@ const DICT = {
     // web-only:start
     storeLink: '▶ Android app (Google Play)',
     // web-only:end
-    langButton: '日本語',
     hudScore: 'SCORE', hudTime: 'TIME', hudRooted: 'ROOTED',
     muteLabel: 'Sound on/off',
     pullHint: '<b>↑</b>Swipe up',
@@ -136,7 +135,31 @@ const DICT = {
   },
 };
 
-// 地図上のランドマーク名（内部では日本語名をキーにする）
+// 日本語・英語以外の 13 言語（lang/<言語>.js。tools/i18n-langs.py から生成）
+import es from './lang/es.js';
+import pt from './lang/pt.js';
+import de from './lang/de.js';
+import fr from './lang/fr.js';
+import it from './lang/it.js';
+import ko from './lang/ko.js';
+import zhTW from './lang/zh-TW.js';
+import id from './lang/id.js';
+import ru from './lang/ru.js';
+import vi from './lang/vi.js';
+import tr from './lang/tr.js';
+import th from './lang/th.js';
+import ar from './lang/ar.js';
+Object.assign(DICT, { es, pt, de, fr, it, ko, 'zh-TW': zhTW, id, ru, vi, tr, th, ar });
+
+// 言語の一覧（タイトル画面の選択肢。その言語での名前）
+export const LANGS = [
+  ['ja', '日本語'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'],
+  ['fr', 'Français'], ['it', 'Italiano'], ['ko', '한국어'], ['zh-TW', '繁體中文'], ['id', 'Bahasa Indonesia'],
+  ['ru', 'Русский'], ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['th', 'ไทย'], ['ar', 'العربية'],
+];
+const CODES = LANGS.map(l => l[0]);
+
+// 地図上のランドマーク名（内部では日本語名をキーにする）。ラテン文字の言語は英語の名前を使う
 const LANDMARK_EN = {
   '六本木ヒルズ': 'Roppongi Hills', '東京タワー': 'Tokyo Tower', '東京スカイツリー': 'Tokyo Skytree', '富士山': 'Mt. Fuji',
   '東京ミッドタウン': 'Tokyo Midtown', '虎ノ門ヒルズ': 'Toranomon Hills', '渋谷スクランブルスクエア': 'Shibuya Scramble Square',
@@ -144,23 +167,44 @@ const LANDMARK_EN = {
   '汐留': 'Shiodome', '品川': 'Shinagawa', 'レインボーブリッジ': 'Rainbow Bridge',
 };
 
+// 言語コード（ja-JP、zh-Hant-TW、pt-BR など）をこのゲームの言語に合わせる
+function normalize(code) {
+  if (!code) return null;
+  const c = String(code).toLowerCase();
+  if (c.startsWith('zh')) return 'zh-TW';
+  if (c === 'in' || c.startsWith('in-')) return 'id'; // 古い Android はインドネシア語を in と呼ぶ
+  const base = c.split(/[-_]/)[0];
+  return CODES.includes(base) ? base : null;
+}
+
+// ?lang= → 前に選んだ言語 → 端末の言語 → 英語
 function detect() {
   try {
-    const saved = localStorage.getItem('hills_lang');
-    if (saved === 'ja' || saved === 'en') return saved;
+    const q = normalize(new URLSearchParams(location.search).get('lang'));
+    if (q) return q;
   } catch (_) { /* ignore */ }
-  return (navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en';
+  try {
+    const saved = normalize(localStorage.getItem('hills_lang'));
+    if (saved) return saved;
+  } catch (_) { /* ignore */ }
+  for (const l of (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language])) {
+    const n = normalize(l);
+    if (n) return n;
+  }
+  return 'en';
 }
 
 export let lang = detect();
 
 export function t(key, vars = {}) {
-  const s = (DICT[lang] && DICT[lang][key]) ?? DICT.ja[key] ?? key;
+  const s = (DICT[lang] && DICT[lang][key]) ?? (lang === 'ja' ? null : DICT.en[key]) ?? DICT.ja[key] ?? key;
   return s.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
 }
 
 export function landmarkName(name) {
-  return lang === 'en' ? (LANDMARK_EN[name] || name) : name;
+  if (lang === 'ja') return name;
+  const own = DICT[lang] && DICT[lang].__landmarks;
+  return (own && own[name]) || LANDMARK_EN[name] || name;
 }
 
 const listeners = [];
@@ -168,6 +212,7 @@ export function onLangChange(fn) { listeners.push(fn); }
 
 export function applyI18n() {
   document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.title = t('pageTitle');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
@@ -176,7 +221,7 @@ export function applyI18n() {
 }
 
 export function setLang(l) {
-  lang = l;
-  try { localStorage.setItem('hills_lang', l); } catch (_) { /* ignore */ }
+  lang = normalize(l) || 'en';
+  try { localStorage.setItem('hills_lang', lang); } catch (_) { /* ignore */ }
   applyI18n();
 }
