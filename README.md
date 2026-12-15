@@ -110,3 +110,13 @@ npm run android:open   # Android Studio で開く
 ソースコード・画像・音声・文章の著作権はテックジム株式会社に帰属します（All rights reserved）。許可なく複製・改変・再配布すること、Web サイトやアプリとして公開・販売すること、名前・アイコン・画像を使うことを禁止します。テックジムの受講生が学習目的で複製・改変することは許可します（アプリストアでの公開・広告の掲載・販売などの商用利用は禁止、著作権表示は残す）。詳しくは `LICENSE` を見てください。
 
 同梱している three.js（MIT License）と、PLATEAU の 3D 都市モデルから作ったデータ（`data/`）は、それぞれのライセンスに従います。
+
+## ストア画像（15 言語）
+
+Google Play 用のスクリーンショット（言語ごとに 6 枚、1080×1920）とフィーチャーグラフィック（1024×500）を 15 言語で用意しています。
+
+- 置き場所：`fastlane/metadata/android/<言語>/images/phoneScreenshots/1.png … 6.png`、`fastlane/metadata/android/<言語>/images/featureGraphic.png`
+- `docs/store/play/<言語>/screenshots` と `docs/store/play/<言語>/feature-graphic.png` は、上の画像へのシンボリックリンク（techgymjp/play-publisher の「Upload store listing」がこの場所を読むため）
+- 言語：ja-JP en-US es-419 pt-BR de-DE fr-FR it-IT ko-KR zh-TW id ru-RU vi tr-TR th ar
+- スクリーンショットは、その言語のゲーム画面に、その言語のキャプション（1 枚 1 文）を重ねたもの。フィーチャーグラフィックには、Google Play に登録済みのその言語のタイトルを入れている（`tools/store/play_titles.json`）
+- 作り直すとき：ローカルでゲームを配信してから `node tools/store/capture15.js`（ゲーム画面を撮る）→ `node tools/store/compose15.js`（文字を重ねる）→ `pngquant` で圧縮。Noto フォント（fonts-noto-core、fonts-noto-cjk）が必要
