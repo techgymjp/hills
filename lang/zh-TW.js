@@ -80,7 +80,7 @@ export default {
   "rankB": "B級　都更破壞王",
   "rankC": "C級　見習採筍人",
   "rankD": "D級　被六本木之丘喜歡的人",
-  "shareText": "我在「拔起六本木之丘」拿到 {score} 分！{rank}　拔起了 {n} 棟 #ヒルズ引っこ抜け",
+  "shareText": "我在「拔起六本木之丘」拿到 {score} 分！{rank}　拔起了 {n} 棟",
   "shareImgSub": "{rank}　拔起 {n} 棟",
   "shareContinues": "（接關 {n} 次）",
   "pauseLabel": "暫停",

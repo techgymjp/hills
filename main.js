@@ -1731,13 +1731,16 @@ Ads.initDone.then(() => { if (Ads.privacyOptionsRequired) document.getElementByI
 document.getElementById('ad-privacy-link').addEventListener('click', e => { e.preventDefault(); Ads.showPrivacyOptions(); });
 
 // 結果のシェア：使える端末では OS の共有メニュー（画像付き）、ほかは X の投稿画面
-const SHARE_URL = 'https://techgym.jp/column/claude-code-game-hills/';
+//   共有する URL は Web 版（GitHub Pages）。ハッシュタグは全言語共通で末尾に付ける
+const SHARE_URL = 'https://techgymjp.github.io/hills/';
+const SHARE_TAGS = ['ヒルズ引っこ抜け', 'techgym'];
 let shareData = null, shareImage = null;
 document.getElementById('share').addEventListener('click', async () => {
   if (!shareData) return;
   const url = SHARE_URL;
   const text = t('shareText', { score: shareData.score.toLocaleString(), rank: shareData.rank, n: shareData.pulled })
-    + (shareData.continues ? t('shareContinues', { n: shareData.continues }) : '');
+    + (shareData.continues ? t('shareContinues', { n: shareData.continues }) : '')
+    + ' ' + SHARE_TAGS.map(tag => '#' + tag).join(' ');
   // アプリでは Android の共有メニューを出す
   const nativeShare = plugin('Share');
   if (nativeShare) {

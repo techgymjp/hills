@@ -80,7 +80,7 @@ export default {
   "rankB": "الرتبة B  هادم المدينة",
   "rankC": "الرتبة C  حاصد مبتدئ",
   "rankD": "الرتبة D  محبوب الأبراج",
-  "shareText": "حصلت على {score} نقطة في اقتلع Roppongi Hills! {rank} — اقتلعت {n} أبراج #ヒルズ引っこ抜け",
+  "shareText": "حصلت على {score} نقطة في اقتلع Roppongi Hills! {rank} — اقتلعت {n} أبراج",
   "shareImgSub": "{rank}  اقتُلع {n}",
   "shareContinues": " (استمرار {n} مرة)",
   "pauseLabel": "إيقاف مؤقت",

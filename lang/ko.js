@@ -80,7 +80,7 @@ export default {
   "rankB": "랭크 B　재개발 킬러",
   "rankC": "랭크 C　견습 죽순 캐기",
   "rankD": "랭크 D　힐스가 좋아하는 사람",
-  "shareText": "롯폰기 힐스를 뽑아라에서 {score}점! {rank}　힐스를 {n}개 뽑았다 #ヒルズ引っこ抜け",
+  "shareText": "롯폰기 힐스를 뽑아라에서 {score}점! {rank}　힐스를 {n}개 뽑았다",
   "shareImgSub": "{rank}　{n}개 뽑음",
   "shareContinues": " (이어하기 {n}회)",
   "pauseLabel": "일시정지",

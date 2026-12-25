@@ -80,7 +80,7 @@ export default {
   "rankB": "Rank B  Demolidor urbano",
   "rankC": "Rank C  Aprendiz de colheita",
   "rankD": "Rank D  Amigo dos Hills",
-  "shareText": "Fiz {score} pontos em Arranque o Roppongi Hills! {rank} — arranquei {n} Hills #ヒルズ引っこ抜け",
+  "shareText": "Fiz {score} pontos em Arranque o Roppongi Hills! {rank} — arranquei {n} Hills",
   "shareImgSub": "{rank}  {n} Hills arrancados",
   "shareContinues": " (continuei {n}×)",
   "pauseLabel": "Pausar",

@@ -80,7 +80,7 @@ export default {
   "rankB": "Rang B  Abrissprofi",
   "rankC": "Rang C  Lehrling der Ernte",
   "rankD": "Rang D  Liebling der Hills",
-  "shareText": "Ich habe {score} Punkte in „Reiß Roppongi Hills aus“ erzielt! {rank} — {n} Hills ausgerissen #ヒルズ引っこ抜け",
+  "shareText": "Ich habe {score} Punkte in „Reiß Roppongi Hills aus“ erzielt! {rank} — {n} Hills ausgerissen",
   "shareImgSub": "{rank}  {n} Hills ausgerissen",
   "shareContinues": " ({n}× weitergespielt)",
   "pauseLabel": "Pause",

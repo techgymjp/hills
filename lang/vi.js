@@ -80,7 +80,7 @@ export default {
   "rankB": "Hạng B  Kẻ phá quy hoạch",
   "rankC": "Hạng C  Thợ đào tập sự",
   "rankD": "Hạng D  Người được Hills yêu mến",
-  "shareText": "Mình được {score} điểm trong Nhổ Roppongi Hills! {rank} — đã nhổ {n} tòa #ヒルズ引っこ抜け",
+  "shareText": "Mình được {score} điểm trong Nhổ Roppongi Hills! {rank} — đã nhổ {n} tòa",
   "shareImgSub": "{rank}  nhổ {n} tòa",
   "shareContinues": " (chơi tiếp {n} lần)",
   "pauseLabel": "Tạm dừng",

@@ -80,7 +80,7 @@ export default {
   "rankB": "Grado B  Demolitore urbano",
   "rankC": "Grado C  Apprendista raccoglitore",
   "rankD": "Grado D  Amico delle Hills",
-  "shareText": "Ho fatto {score} punti in Sradica Roppongi Hills! {rank} — {n} Hills sradicate #ヒルズ引っこ抜け",
+  "shareText": "Ho fatto {score} punti in Sradica Roppongi Hills! {rank} — {n} Hills sradicate",
   "shareImgSub": "{rank}  {n} Hills sradicate",
   "shareContinues": " (continuato {n}×)",
   "pauseLabel": "Pausa",

@@ -80,7 +80,7 @@ export default {
   "rankB": "B Rütbesi  Kentsel Yıkıcı",
   "rankC": "C Rütbesi  Çırak Hasatçı",
   "rankD": "D Rütbesi  Hills'in Sevgilisi",
-  "shareText": "Roppongi Hills'i Sök'te {score} puan aldım! {rank} — {n} kule söktüm #ヒルズ引っこ抜け",
+  "shareText": "Roppongi Hills'i Sök'te {score} puan aldım! {rank} — {n} kule söktüm",
   "shareImgSub": "{rank}  {n} kule söküldü",
   "shareContinues": " ({n} kez devam)",
   "pauseLabel": "Duraklat",

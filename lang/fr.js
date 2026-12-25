@@ -80,7 +80,7 @@ export default {
   "rankB": "Rang B  Démolisseur urbain",
   "rankC": "Rang C  Apprenti cueilleur",
   "rankD": "Rang D  Ami des Hills",
-  "shareText": "J’ai fait {score} points dans Arrache Roppongi Hills ! {rank} — {n} Hills arrachées #ヒルズ引っこ抜け",
+  "shareText": "J’ai fait {score} points dans Arrache Roppongi Hills ! {rank} — {n} Hills arrachées",
   "shareImgSub": "{rank}  {n} Hills arrachées",
   "shareContinues": " (continué {n}×)",
   "pauseLabel": "Pause",

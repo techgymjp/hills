@@ -80,7 +80,7 @@ export default {
   "rankB": "Peringkat B  Perusak Kota",
   "rankC": "Peringkat C  Pemanen Pemula",
   "rankD": "Peringkat D  Disukai Hills",
-  "shareText": "Aku dapat {score} poin di Cabut Roppongi Hills! {rank} — mencabut {n} Hills #ヒルズ引っこ抜け",
+  "shareText": "Aku dapat {score} poin di Cabut Roppongi Hills! {rank} — mencabut {n} Hills",
   "shareImgSub": "{rank}  {n} Hills dicabut",
   "shareContinues": " (lanjut {n}×)",
   "pauseLabel": "Jeda",

@@ -80,7 +80,7 @@ export default {
   "rankB": "Ранг B  Гроза застройщиков",
   "rankC": "Ранг C  Ученик сборщика",
   "rankD": "Ранг D  Любимец Hills",
-  "shareText": "Я набрал {score} очков в «Выдерни Roppongi Hills»! {rank} — выдернуто {n} башен #ヒルズ引っこ抜け",
+  "shareText": "Я набрал {score} очков в «Выдерни Roppongi Hills»! {rank} — выдернуто {n} башен",
   "shareImgSub": "{rank}  выдернуто {n}",
   "shareContinues": " (продолжений: {n})",
   "pauseLabel": "Пауза",
