@@ -31,6 +31,8 @@ const CAP = {
   ar: ['أبراج Roppongi Hills تنبت في طوكيو!', 'اسحب لأعلى لتقتلعها!', 'اقتلع قطار المترو معها لتحصل على مكافأة!', 'تسقط الأبراج وسط سحابة من الغبار!', 'العب في شوارع طوكيو الحقيقية!', 'شارك نتيجتك ورتبتك!'],
 };
 const ONLY = (process.argv[2] || '').split(',').filter(Boolean);
+// FG_ONLY=1 のときは、フィーチャーグラフィックだけを作り直す（スクリーンショットはそのまま）
+const FG_ONLY = process.env.FG_ONLY === '1';
 (async () => {
   const b = await chromium.launch();
   const page = await (await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3 })).newPage();
@@ -41,7 +43,7 @@ const ONLY = (process.argv[2] || '').split(',').filter(Boolean);
     const dir = path.join(OUT, loc, 'images', 'phoneScreenshots');
     fs.mkdirSync(dir, { recursive: true });
     const rtl = L === 'ar';
-    for (let n = 1; n <= 6; n++) {
+    for (let n = 1; n <= (FG_ONLY ? 0 : 6); n++) {
       const src = n >= 2 && n <= 4 ? `n-${n}.png` : `${L}-${n}.png`;
       // 3 枚目：引っこ抜いたときの表示をその言語で重ねる
       let pops = '';

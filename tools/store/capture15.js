@@ -5,6 +5,8 @@ const { chromium } = require('playwright');
 const RAW = __dirname + '/raw/';
 const LANGS = (process.argv[2] || 'ja,en,es,pt,de,fr,it,ko,zh-TW,id,ru,vi,tr,th,ar').split(',');
 const NEUTRAL = process.argv[3] !== 'skip-neutral';
+// FG_ONLY=1 のときは、フィーチャーグラフィックの背景（fg-bg）だけを撮る
+const FG_ONLY = process.env.FG_ONLY === '1';
 const HIDE = `body.shot #hud,body.shot #arrows,body.shot #corner,body.shot #combo,body.shot #pull-hint{display:none!important}
   body.nolabel #labels,body.nolabel #popups{display:none!important}
   body.pad #overlay{padding-top:96px;align-items:flex-start}`;
@@ -13,7 +15,7 @@ const waitT = (p, cond) => p.waitForFunction(cond, null, { timeout: 180000, poll
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const mk = (lang) => b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
-  if (NEUTRAL) {
+  if (NEUTRAL && !FG_ONLY) {
     const ctx = await mk('en');
     await ctx.addInitScript(() => { try { localStorage.setItem('hills_pulled', '1'); } catch (_) {} });
     const p = await ctx.newPage();
@@ -50,6 +52,8 @@ const waitT = (p, cond) => p.waitForFunction(cond, null, { timeout: 180000, poll
     await waitT(p, () => window.__s.state === 'landed' && window.__s.t > 0.35);
     await p.screenshot({ path: RAW + 'n-4.png' }); console.log('n-4');
     await ctx.close();
+  }
+  if (NEUTRAL || FG_ONLY) {
     // フィーチャーグラフィックの背景 1024×500
     const fctx = await b.newContext({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
     const f = await fctx.newPage();
@@ -68,7 +72,7 @@ const waitT = (p, cond) => p.waitForFunction(cond, null, { timeout: 180000, poll
     await f.screenshot({ path: RAW + 'fg-bg.png' }); console.log('fg-bg');
     await fctx.close();
   }
-  for (const L of LANGS) {
+  for (const L of FG_ONLY ? [] : LANGS) {
     const ctx = await mk(L);
     await ctx.addInitScript(() => { try { localStorage.setItem('hills_pulled', '1'); localStorage.setItem('hills_best3d', '8650'); } catch (_) {} });
     const p = await ctx.newPage();
