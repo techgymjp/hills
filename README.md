@@ -117,7 +117,7 @@ npm run android:open   # Android Studio で開く
 Google Play 用のスクリーンショット（言語ごとに 6 枚、1080×1920）とフィーチャーグラフィック（1024×500）を 15 言語で用意しています。
 
 - 置き場所：`fastlane/metadata/android/<言語>/images/phoneScreenshots/1.png … 6.png`、`fastlane/metadata/android/<言語>/images/featureGraphic.png`
-- `docs/store/play/<言語>/screenshots` と `docs/store/play/<言語>/feature-graphic.png` は、上の画像へのシンボリックリンク（techgymjp/play-publisher の「Upload store listing」がこの場所を読むため）
+- `docs/store/play/<言語>/screenshots/` と `docs/store/play/<言語>/feature-graphic.png` に同じ画像のコピーを置いている（techgymjp/play-publisher の「Upload store listing」は `docs/store` だけを取り出して読むため、シンボリックリンクでは届かない）。画像を作り直したら両方を更新する
 - 言語：ja-JP en-US es-419 pt-BR de-DE fr-FR it-IT ko-KR zh-TW id ru-RU vi tr-TR th ar
 - スクリーンショットは、その言語のゲーム画面に、その言語のキャプション（1 枚 1 文）を重ねたもの。フィーチャーグラフィックには、Google Play に登録済みのその言語のタイトルを入れている（`tools/store/play_titles.json`）
 - 作り直すとき：ローカルでゲームを配信してから `node tools/store/capture15.js`（ゲーム画面を撮る）→ `node tools/store/compose15.js`（文字を重ねる）→ `pngquant` で圧縮。Noto フォント（fonts-noto-core、fonts-noto-cjk）が必要
